@@ -797,19 +797,24 @@
          将 ？.mp4 替换成 GitHub 仓库中的真实视频文件路径
     ====================================================== -->
 
-    <div class="video-background">
-      <!-- ★★★ 修改点：背景视频自动播放 -->
-<video
-    id="bgVideo"
-    autoplay
-    muted
-    loop
-    playsinline
-    webkit-playsinline
-    preload="auto">
-    <source src="？.mp4" type="video/mp4">
-</video>
-    </div>
+   <!-- ★★★ 修改点 17：背景视频自动播放优化 -->
+<div class="video-background">
+    <video
+        id="bgVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback>
+
+        <!-- ★★★ 将 background.mp4 替换成真实视频文件名 -->
+        <source src="./background.mp4" type="video/mp4">
+
+    </video>
+</div>
 
     <div class="background-overlay"></div>
     <div class="ambient-light one"></div>
@@ -1153,7 +1158,41 @@
             }
 
         })();
+(function () {
+    const video = document.getElementById("bgVideo");
 
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    function attemptPlay() {
+        if (video.paused) {
+            const result = video.play();
+
+            if (result !== undefined) {
+                result.catch(function (error) {
+                    console.log("自动播放受到浏览器限制：", error);
+                });
+            }
+        }
+    }
+
+    video.addEventListener("loadedmetadata", attemptPlay);
+    video.addEventListener("canplay", attemptPlay);
+
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+            attemptPlay();
+        }
+    });
+
+    attemptPlay();
+})();
     </script>
 
 </body>
