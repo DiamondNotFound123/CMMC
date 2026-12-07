@@ -3,10 +3,9 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#101820">
     <meta name="description" content="Confidential Meeting's Movies Club - 共同记录每一次电影之夜">
-
     <title>Confidential Meeting's Movies Club</title>
 
     <style>
@@ -28,6 +27,7 @@
         body {
             min-height: 100vh;
             min-height: 100dvh;
+            overflow-x: hidden;
             font-family:
                 -apple-system,
                 BlinkMacSystemFont,
@@ -38,60 +38,71 @@
                 "PingFang SC",
                 "Microsoft YaHei",
                 sans-serif;
-
-            color: #ffffff;
+            color: #fff;
             background: #101820;
-            overflow-x: hidden;
+        }
+
+        button,
+        a {
+            font: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button {
+            cursor: pointer;
         }
 
 
         /* =====================================================
-           ★★★ 修改点 02：固定背景视频
+           ★★★ 修改点 02：背景视频层
+           视频固定，不随页面滚动
         ===================================================== */
 
         .video-background {
             position: fixed;
             inset: 0;
+            z-index: 0;
             width: 100%;
-            height: 100%;
+            height: 100vh;
             height: 100dvh;
-            z-index: -3;
             overflow: hidden;
             background: #101820;
+            pointer-events: none;
         }
 
         .video-background video {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center;
         }
 
+        /* 视频上方的暗色遮罩 */
         .background-overlay {
             position: fixed;
             inset: 0;
-            z-index: -2;
+            z-index: 1;
             pointer-events: none;
-
             background:
                 linear-gradient(
                     180deg,
                     rgba(5, 12, 20, 0.48) 0%,
                     rgba(5, 12, 20, 0.38) 45%,
-                    rgba(5, 12, 20, 0.65) 100%
+                    rgba(5, 12, 20, 0.68) 100%
                 );
         }
 
         /* 背景装饰光晕 */
         .ambient-light {
             position: fixed;
+            z-index: 1;
             width: 480px;
             height: 480px;
             border-radius: 50%;
             filter: blur(120px);
             opacity: 0.12;
             pointer-events: none;
-            z-index: -1;
         }
 
         .ambient-light.one {
@@ -113,7 +124,7 @@
 
         .page-container {
             position: relative;
-            z-index: 1;
+            z-index: 2;
 
             width: 100%;
             min-height: 100vh;
@@ -124,23 +135,32 @@
             align-items: center;
             justify-content: center;
 
-            padding: 75px 20px 55px;
+            padding:
+                max(65px, env(safe-area-inset-top))
+                24px
+                max(45px, env(safe-area-inset-bottom));
+
             text-align: center;
         }
 
         .main-content {
             width: 100%;
-            max-width: 760px;
+            max-width: 1100px;
             margin: auto;
         }
+
+
+        /* =====================================================
+           ★★★ 修改点 04：顶部品牌标识
+        ===================================================== */
 
         .brand-label {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
 
-            margin-bottom: 25px;
+            margin-bottom: 28px;
 
             color: rgba(255,255,255,0.78);
             font-size: 11px;
@@ -159,54 +179,49 @@
         }
 
 
-       /* =====================================================
-   ★★★ 修改点 04：首页标题
-   ===================================================== */
+        /* =====================================================
+           ★★★ 修改点 05：首页主标题
+           单行显示，横向充分展开
+        ===================================================== */
 
-.main-title {
-    color: #ffffff;
+        .main-title {
+            width: 100%;
+            max-width: none;
 
-    /* 字号：随屏幕宽度自适应 */
-    font-size: clamp(30px, 5.5vw, 82px);
+            color: #fff;
 
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -1.8px;
+            font-size: clamp(25px, 5.5vw, 76px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -2px;
 
-    /* ★★★ 禁止标题自动换行 */
-    white-space: nowrap;
+            white-space: nowrap;
+            text-align: center;
 
-    /* ★★★ 允许标题横向充分展开 */
-    width: 100%;
-    max-width: none;
+            text-shadow: 0 3px 25px rgba(0,0,0,0.28);
 
-    text-align: center;
+            margin-bottom: 22px;
+        }
 
-    text-shadow:
-        0 3px 25px rgba(0,0,0,0.24);
+        .main-subtitle {
+            color: rgba(255,255,255,0.94);
+            font-size: clamp(22px, 3.2vw, 32px);
+            font-weight: 500;
+            letter-spacing: 3px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
 
-    margin-bottom: 19px;
-}
-
-.main-subtitle {
-    color: rgba(255,255,255,0.92);
-    font-size: clamp(22px, 3.2vw, 30px);
-    font-weight: 500;
-    letter-spacing: 3px;
-    line-height: 1.5;
-    margin-bottom: 16px;
-}
-
-.main-description {
-    color: rgba(255,255,255,0.63);
-    font-size: 13px;
-    letter-spacing: 1.2px;
-    line-height: 1.8;
-}
+        .main-description {
+            color: rgba(255,255,255,0.67);
+            font-size: 13px;
+            letter-spacing: 1.2px;
+            line-height: 1.8;
+        }
 
 
         /* =====================================================
-           ★★★ 修改点 05：Apple 风格玻璃按钮布局
+           ★★★ 修改点 06：功能按钮整体布局
         ===================================================== */
 
         .apple-action-list {
@@ -220,7 +235,7 @@
 
 
         /* =====================================================
-           ★★★ 修改点 06：磨砂玻璃按钮主体
+           ★★★ 修改点 07：Apple 风格磨砂玻璃按钮
         ===================================================== */
 
         .apple-action {
@@ -234,15 +249,15 @@
             min-height: 88px;
             padding: 17px 22px;
 
-            color: #ffffff;
+            color: #fff;
             text-decoration: none;
 
             background: rgba(255,255,255,0.13);
             border: 1px solid rgba(255,255,255,0.30);
             border-radius: 23px;
 
-            backdrop-filter: blur(24px) saturate(160%);
             -webkit-backdrop-filter: blur(24px) saturate(160%);
+            backdrop-filter: blur(24px) saturate(160%);
 
             box-shadow:
                 0 8px 28px rgba(0,0,0,0.16),
@@ -270,7 +285,6 @@
                 rgba(255,255,255,0.08)
             );
 
-            opacity: 0.8;
             pointer-events: none;
         }
 
@@ -313,9 +327,16 @@
             transform: scale(0.985);
         }
 
+        .apple-action:focus-visible,
+        .apple-notice-button:focus-visible,
+        .modal-close:focus-visible {
+            outline: 3px solid rgba(130,185,255,0.95);
+            outline-offset: 4px;
+        }
+
 
         /* =====================================================
-           ★★★ 修改点 07：彩色图标底板
+           ★★★ 修改点 08：功能按钮图标
         ===================================================== */
 
         .apple-action-icon {
@@ -333,7 +354,7 @@
             border-radius: 17px;
 
             font-size: 25px;
-            color: #ffffff;
+            color: #fff;
 
             box-shadow:
                 inset 0 1px 2px rgba(255,255,255,0.35),
@@ -341,32 +362,20 @@
         }
 
         .apple-icon-blue {
-            background: linear-gradient(
-                145deg,
-                #68A8FF,
-                #2468D8
-            );
+            background: linear-gradient(145deg, #68A8FF, #2468D8);
         }
 
         .apple-icon-purple {
-            background: linear-gradient(
-                145deg,
-                #B49AFF,
-                #7652D5
-            );
+            background: linear-gradient(145deg, #B49AFF, #7652D5);
         }
 
         .apple-icon-green {
-            background: linear-gradient(
-                145deg,
-                #73DDB0,
-                #26966F
-            );
+            background: linear-gradient(145deg, #73DDB0, #26966F);
         }
 
 
         /* =====================================================
-           ★★★ 修改点 08：按钮文字排版
+           ★★★ 修改点 09：按钮文字
         ===================================================== */
 
         .apple-action-text {
@@ -378,7 +387,7 @@
         .apple-action-title {
             display: block;
 
-            color: #ffffff;
+            color: #fff;
             font-size: 19px;
             font-weight: 650;
             letter-spacing: 0.3px;
@@ -398,7 +407,7 @@
 
 
         /* =====================================================
-           ★★★ 修改点 09：右侧动态箭头
+           ★★★ 修改点 10：按钮右侧箭头
         ===================================================== */
 
         .apple-action-arrow {
@@ -415,12 +424,12 @@
 
         .apple-action:hover .apple-action-arrow {
             transform: translate(3px,-3px);
-            color: #ffffff;
+            color: #fff;
         }
 
 
         /* =====================================================
-           ★★★ 修改点 10：底部公告入口
+           ★★★ 修改点 11：底部公告入口
         ===================================================== */
 
         .apple-notice-button {
@@ -430,7 +439,7 @@
             gap: 9px;
 
             margin-top: 30px;
-            padding: 12px 23px;
+            padding: 13px 24px;
 
             color: rgba(255,255,255,0.94);
             font-size: 14px;
@@ -441,12 +450,10 @@
             border: 1px solid rgba(255,255,255,0.27);
             border-radius: 30px;
 
-            backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
 
             box-shadow: 0 5px 18px rgba(0,0,0,0.12);
-
-            cursor: pointer;
 
             transition: all 0.3s ease;
         }
@@ -463,20 +470,7 @@
 
 
         /* =====================================================
-           ★★★ 修改点 11：页面底部文字
-        ===================================================== */
-
-        .footer-text {
-            margin-top: 55px;
-
-            color: rgba(255,255,255,0.45);
-            font-size: 11px;
-            letter-spacing: 1.5px;
-        }
-
-
-        /* =====================================================
-           ★★★ 修改点 12：公告弹窗背景
+           ★★★ 修改点 12：公告弹窗遮罩
         ===================================================== */
 
         .modal-overlay {
@@ -492,8 +486,8 @@
 
             background: rgba(0,0,0,0.60);
 
-            backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
 
             opacity: 0;
             visibility: hidden;
@@ -523,17 +517,17 @@
             max-height: 85dvh;
 
             overflow-y: auto;
+            overscroll-behavior: contain;
 
             padding: 42px 38px 34px;
 
             color: #20242B;
-            background: rgba(255,255,255,0.96);
+            background: rgba(255,255,255,0.97);
 
             border: 1px solid rgba(255,255,255,0.7);
             border-radius: 27px;
 
-            box-shadow:
-                0 25px 80px rgba(0,0,0,0.30);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.30);
 
             transform: translateY(18px) scale(0.97);
 
@@ -550,8 +544,8 @@
             top: 18px;
             right: 19px;
 
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
 
             display: flex;
             align-items: center;
@@ -563,10 +557,8 @@
             color: #6D737D;
             background: #F0F1F3;
 
-            font-size: 22px;
+            font-size: 23px;
             line-height: 1;
-
-            cursor: pointer;
 
             transition: background 0.2s ease;
         }
@@ -618,7 +610,7 @@
 
         .announcement-content .important {
             color: #20242B;
-            font-weight: 650;
+            font-weight: 700;
         }
 
         .modal-footer {
@@ -634,13 +626,20 @@
 
 
         /* =====================================================
-           ★★★ 修改点 14：平板及手机适配
+           ★★★ 修改点 14：手机端适配
         ===================================================== */
 
         @media (max-width: 600px) {
 
             .page-container {
-                padding: 65px 15px 35px;
+                padding:
+                    max(55px, env(safe-area-inset-top))
+                    12px
+                    max(35px, env(safe-area-inset-bottom));
+            }
+
+            .main-content {
+                width: 100%;
             }
 
             .brand-label {
@@ -650,23 +649,25 @@
             }
 
             .main-title {
-                font-size: clamp(30px, 8vw, 43px);
-                letter-spacing: -1px;
+                font-size: clamp(15px, 5.3vw, 29px);
+                letter-spacing: -0.8px;
                 line-height: 1.2;
                 margin-bottom: 17px;
             }
 
             .main-subtitle {
-                font-size: 17px;
-                letter-spacing: 1px;
+                font-size: clamp(20px, 5.8vw, 25px);
+                letter-spacing: 1.5px;
+                margin-bottom: 12px;
             }
 
             .main-description {
                 font-size: 11px;
+                letter-spacing: 0.5px;
             }
 
             .apple-action-list {
-                width: min(92%, 440px);
+                width: min(94%, 440px);
                 margin-top: 32px;
                 gap: 12px;
             }
@@ -704,11 +705,6 @@
                 font-size: 13px;
             }
 
-            .footer-text {
-                margin-top: 40px;
-                font-size: 9px;
-            }
-
             .announcement-modal {
                 padding: 38px 23px 27px;
                 border-radius: 23px;
@@ -725,12 +721,37 @@
 
 
         /* =====================================================
-           ★★★ 修改点 15：横屏适配
+           ★★★ 修改点 15：极窄屏幕标题进一步适配
+        ===================================================== */
+
+        @media (max-width: 360px) {
+            .main-title {
+                font-size: 14px;
+                letter-spacing: -0.5px;
+            }
+
+            .apple-action {
+                padding-left: 11px;
+                padding-right: 11px;
+            }
+
+            .apple-action-icon {
+                margin-right: 10px;
+            }
+
+            .apple-action-title {
+                font-size: 15px;
+            }
+        }
+
+
+        /* =====================================================
+           ★★★ 修改点 16：横屏适配
         ===================================================== */
 
         @media (max-height: 650px) and (orientation: landscape) {
             .page-container {
-                padding-top: 35px;
+                padding-top: 30px;
                 padding-bottom: 25px;
             }
 
@@ -739,7 +760,7 @@
             }
 
             .main-title {
-                font-size: 36px;
+                font-size: clamp(24px, 4vw, 42px);
                 margin-bottom: 10px;
             }
 
@@ -765,15 +786,11 @@
             .apple-notice-button {
                 margin-top: 15px;
             }
-
-            .footer-text {
-                margin-top: 22px;
-            }
         }
 
 
         /* =====================================================
-           ★★★ 修改点 16：减少动态效果设置
+           ★★★ 修改点 17：减少动态效果设置
         ===================================================== */
 
         @media (prefers-reduced-motion: reduce) {
@@ -793,28 +810,27 @@
 <body>
 
     <!-- =====================================================
-         ★★★ 修改点 17：背景视频
-         将 ？.mp4 替换成 GitHub 仓库中的真实视频文件路径
-    ====================================================== -->
+         ★★★ 修改点 18：背景视频
+         重要：将 background.mp4 改成仓库中真实的视频文件名
+    ===================================================== -->
 
-   <!-- ★★★ 修改点 17：背景视频自动播放优化 -->
-<div class="video-background">
-    <video
-        id="bgVideo"
-        autoplay
-        muted
-        loop
-        playsinline
-        webkit-playsinline
-        preload="auto"
-        disablepictureinpicture
-        disableremoteplayback>
+    <div class="video-background">
+        <video
+            id="bgVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+            aria-hidden="true">
 
-        <!-- ★★★ 将 background.mp4 替换成真实视频文件名 -->
-        <source src="？.mp4" type="video/mp4">
+            <source src="./？.mp4" type="video/mp4">
 
-    </video>
-</div>
+        </video>
+    </div>
+
 
     <div class="background-overlay"></div>
     <div class="ambient-light one"></div>
@@ -823,32 +839,32 @@
 
     <!-- =====================================================
          首页主体
-    ====================================================== -->
+    ===================================================== -->
 
     <main class="page-container">
 
         <div class="main-content">
 
             <div class="brand-label">
-                ?
+                MOVIE NIGHT · TOGETHER
             </div>
 
             <h1 class="main-title">
-                ???
+                Confidential Meeting's Movies Club
             </h1>
 
             <p class="main-subtitle">
-               ??
+                下一部你希望看什么？
             </p>
 
             <p class="main-description">
-                ?
+                一起选择下一部影片，留下属于我们的观影记忆。
             </p>
 
 
             <!-- =====================================================
-                 ★★★ 修改点 18：三个 Apple 风格功能按钮
-            ====================================================== -->
+                 ★★★ 修改点 19：三个 Apple 风格功能按钮
+            ===================================================== -->
 
             <div class="apple-action-list">
 
@@ -865,11 +881,11 @@
 
                     <div class="apple-action-text">
                         <span class="apple-action-title">
-                            ???
+                            点击以进行投票
                         </span>
 
                         <span class="apple-action-desc">
-                            ?
+                            选择你期待的下一部电影
                         </span>
                     </div>
 
@@ -889,11 +905,11 @@
 
                     <div class="apple-action-text">
                         <span class="apple-action-title">
-                            ???
+                            领取专属电影票根
                         </span>
 
                         <span class="apple-action-desc">
-                            ?
+                            收藏每一次共同观影的纪念
                         </span>
                     </div>
 
@@ -913,11 +929,11 @@
 
                     <div class="apple-action-text">
                         <span class="apple-action-title">
-                            ???
+                            点击以查看历年观影记录
                         </span>
 
                         <span class="apple-action-desc">
-                            ?
+                            回顾我们一起看过的电影
                         </span>
                     </div>
 
@@ -929,8 +945,8 @@
 
 
             <!-- =====================================================
-                 ★★★ 修改点 19：公告按钮
-            ====================================================== -->
+                 ★★★ 修改点 20：手动查看公告按钮
+            ===================================================== -->
 
             <button
                 class="apple-notice-button"
@@ -938,13 +954,10 @@
                 type="button">
 
                 <span>◉</span>
-                ???
+                查看网站公告
                 <span>↗</span>
 
             </button>
-
-
-
 
         </div>
 
@@ -952,8 +965,8 @@
 
 
     <!-- =====================================================
-         ★★★ 修改点 20：公告弹窗
-    ====================================================== -->
+         ★★★ 修改点 21：公告弹窗
+    ===================================================== -->
 
     <div
         class="modal-overlay"
@@ -964,7 +977,8 @@
             class="announcement-modal"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="announcementTitle">
+            aria-labelledby="announcementTitle"
+            tabindex="-1">
 
             <button
                 class="modal-close"
@@ -1032,105 +1046,85 @@
 
 
     <!-- =====================================================
-         ★★★ 修改点 21：公告弹窗交互与首次访问逻辑
-    ====================================================== -->
+         ★★★ 修改点 22：公告弹窗交互
+         首次进入自动弹出，之后不再自动弹出
+    ===================================================== -->
 
     <script>
-
         (function () {
 
-            const modal = document.getElementById(
-                "announcementModal"
-            );
+            const modal = document.getElementById("announcementModal");
+            const openButton = document.getElementById("openAnnouncement");
+            const closeButton = document.getElementById("closeAnnouncement");
 
-            const openButton = document.getElementById(
-                "openAnnouncement"
-            );
+            const STORAGE_KEY = "cm_movies_announcement_seen_v1";
 
-            const closeButton = document.getElementById(
-                "closeAnnouncement"
-            );
+            if (!modal || !openButton || !closeButton) {
+                return;
+            }
 
-            const STORAGE_KEY =
-                "cm_movies_announcement_seen_v1";
-
+            let previousFocus = null;
 
             // 打开公告
             function openAnnouncement() {
 
-                modal.classList.add("active");
+                if (modal.classList.contains("active")) {
+                    return;
+                }
 
-                modal.setAttribute(
-                    "aria-hidden",
-                    "false"
-                );
+                previousFocus = document.activeElement;
+
+                modal.classList.add("active");
+                modal.setAttribute("aria-hidden", "false");
 
                 document.body.style.overflow = "hidden";
 
                 closeButton.focus();
             }
 
-
             // 关闭公告
             function closeAnnouncement() {
 
-                modal.classList.remove("active");
+                if (!modal.classList.contains("active")) {
+                    return;
+                }
 
-                modal.setAttribute(
-                    "aria-hidden",
-                    "true"
-                );
+                modal.classList.remove("active");
+                modal.setAttribute("aria-hidden", "true");
 
                 document.body.style.overflow = "";
+
+                if (previousFocus && typeof previousFocus.focus === "function") {
+                    previousFocus.focus();
+                }
             }
 
-
             // 底部按钮：手动打开公告
-            openButton.addEventListener(
-                "click",
-                openAnnouncement
-            );
-
+            openButton.addEventListener("click", openAnnouncement);
 
             // 关闭按钮
-            closeButton.addEventListener(
-                "click",
-                closeAnnouncement
-            );
+            closeButton.addEventListener("click", closeAnnouncement);
 
-
-            // 点击遮罩区域关闭
-            modal.addEventListener(
-                "click",
-                function (event) {
-
-                    if (event.target === modal) {
-                        closeAnnouncement();
-                    }
-
+            // 点击弹窗外部遮罩关闭
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) {
+                    closeAnnouncement();
                 }
-            );
-
+            });
 
             // ESC 键关闭
-            document.addEventListener(
-                "keydown",
-                function (event) {
+            document.addEventListener("keydown", function (event) {
 
-                    if (
-                        event.key === "Escape" &&
-                        modal.classList.contains("active")
-                    ) {
-
-                        closeAnnouncement();
-
-                    }
-
+                if (
+                    event.key === "Escape" &&
+                    modal.classList.contains("active")
+                ) {
+                    closeAnnouncement();
                 }
-            );
 
+            });
 
-            // 首次进入自动弹出公告
+            // 首次访问自动弹出
             try {
 
                 const hasSeenAnnouncement =
@@ -1138,61 +1132,106 @@
 
                 if (!hasSeenAnnouncement) {
 
+                    // 先写入标记，避免重复触发
+                    localStorage.setItem(STORAGE_KEY, "true");
+
                     openAnnouncement();
-
-                    localStorage.setItem(
-                        STORAGE_KEY,
-                        "true"
-                    );
-
                 }
 
             } catch (error) {
 
-                // 浏览器禁用本地存储时，仍允许手动查看公告
+                // 如果浏览器禁用了本地存储，
+                // 保留手动查看公告功能
                 console.warn(
-                    "无法读取本地存储，公告按钮仍然可以使用。",
+                    "无法使用本地存储，公告仍可手动查看。",
                     error
                 );
 
             }
 
         })();
-(function () {
-    const video = document.getElementById("bgVideo");
+    </script>
 
-    if (!video) return;
 
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
+    <!-- =====================================================
+         ★★★ 修改点 23：移动端背景视频自动播放保障
+         注意：浏览器可能仍会限制自动播放
+    ===================================================== -->
 
-    function attemptPlay() {
-        if (video.paused) {
-            const result = video.play();
+    <script>
+        (function () {
 
-            if (result !== undefined) {
-                result.catch(function (error) {
-                    console.log("自动播放受到浏览器限制：", error);
-                });
+            const video = document.getElementById("bgVideo");
+
+            if (!video) {
+                return;
             }
-        }
-    }
 
-    video.addEventListener("loadedmetadata", attemptPlay);
-    video.addEventListener("canplay", attemptPlay);
+            // 强制设置静音属性
+            video.muted = true;
+            video.defaultMuted = true;
+            video.volume = 0;
 
-    document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) {
-            attemptPlay();
-        }
-    });
+            video.playsInline = true;
 
-    attemptPlay();
-})();
+            video.setAttribute("muted", "");
+            video.setAttribute("playsinline", "");
+            video.setAttribute("webkit-playsinline", "");
+
+            // 尝试播放
+            function attemptPlay() {
+
+                if (!video.paused) {
+                    return;
+                }
+
+                const playPromise = video.play();
+
+                if (playPromise !== undefined) {
+
+                    playPromise.catch(function (error) {
+
+                        console.warn(
+                            "浏览器暂时阻止了背景视频自动播放：",
+                            error
+                        );
+
+                    });
+
+                }
+
+            }
+
+            // 视频加载后尝试播放
+            video.addEventListener("loadedmetadata", attemptPlay);
+            video.addEventListener("canplay", attemptPlay);
+            video.addEventListener("loadeddata", attemptPlay);
+
+            // 页面重新回到前台时再次尝试
+            document.addEventListener("visibilitychange", function () {
+
+                if (!document.hidden) {
+                    attemptPlay();
+                }
+
+            });
+
+            // 页面加载完成后尝试播放
+            if (document.readyState === "loading") {
+
+                document.addEventListener(
+                    "DOMContentLoaded",
+                    attemptPlay,
+                    { once: true }
+                );
+
+            } else {
+
+                attemptPlay();
+
+            }
+
+        })();
     </script>
 
 </body>
