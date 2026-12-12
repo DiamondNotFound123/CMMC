@@ -1,483 +1,580 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>票根</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Movie Ticket | Confidential Meeting's Movies Club</title>
+
     <style>
+        /* ★★★【修改点 01】基础样式 */
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background-color: #1a1a2e;
-            color: #f0f0f0;
             min-height: 100vh;
-            position: relative;
-            overflow-x: hidden;
+            background: #f5f1e9;
+            color: #332d27;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            padding: 35px 20px;
         }
-        
-        /* 背景图片 */
-        .background-image {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            z-index: -1;
-            filter: brightness(0.3);
+
+        a {
+            text-decoration: none;
         }
-        
-        /* 标题区域 */
+
+        /* ★★★【修改点 02】顶部导航 */
+
         .header {
-            width: 90%;
-            max-width: 1200px;
-            margin: 20px auto;
-            text-align: center;
-        }
-        
-        .title-input {
-            width: 100%;
-            padding: 18px 24px;
-            font-size: 2.5rem;
-            font-weight: bold;
-            text-align: center;
-            background-color: rgba(0, 0, 0, 0.6);
-            color: #fff;
-            border: 3px solid #4cc9f0;
-            border-radius: 12px;
-            outline: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-        }
-        
-        .title-input:focus {
-            border-color: #f72585;
-            box-shadow: 0 0 15px rgba(247, 37, 133, 0.6);
-        }
-        
-        /* 主要内容容器 */
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 30px auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: auto 1fr;
-            gap: 25px;
-            grid-template-areas:
-                "video video"
-                "image text";
-        }
-        
-        /* 视频区域 */
-        .video-container {
-            grid-area: video;
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
-            background-color: rgba(0, 0, 0, 0.3);
-        }
-        
-        .video-title {
-            position: absolute;
-            top: 15px;
-            left: 20px;
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: white;
-            background-color: rgba(0, 0, 0, 0.6);
-            padding: 8px 16px;
-            border-radius: 8px;
-            z-index: 10;
-        }
-        
-        video {
-            width: 100%;
-            height: auto;
-            display: block;
-            max-height: 500px;
-            object-fit: cover;
-        }
-        
-        .video-controls {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
+            max-width: 1100px;
+            margin: 0 auto 55px;
             display: flex;
-            gap: 15px;
-            background-color: rgba(0, 0, 0, 0.7);
-            padding: 12px 20px;
-            border-radius: 50px;
-            z-index: 10;
+            justify-content: space-between;
+            align-items: center;
         }
-        
-        .control-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            padding: 5px 10px;
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            letter-spacing: 1px;
+            font-weight: bold;
         }
-        
-        .control-btn:hover {
-            color: #4cc9f0;
-            transform: scale(1.1);
+
+        .back-link {
+            color: #8e4b3d;
+            font-size: 13px;
+            border-bottom: 1px solid #8e4b3d;
+            padding-bottom: 4px;
         }
-        
-        /* 图片区域 */
-        .image-container {
-            grid-area: image;
-            border-radius: 15px;
+
+        /* ★★★【修改点 03】页面标题 */
+
+        .intro {
+            max-width: 1100px;
+            margin: 0 auto 35px;
+        }
+
+        .intro-label {
+            color: #a46c58;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 13px;
+        }
+
+        .intro h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(32px, 5vw, 55px);
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        .intro p {
+            margin-top: 13px;
+            color: #82766b;
+            font-size: 14px;
+        }
+
+        /* ★★★【修改点 04】横向电影票 */
+
+        .ticket {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.85fr 1.5fr;
+            background: #fffdf8;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
-            background-color: rgba(0, 0, 0, 0.3);
-            position: relative;
+            box-shadow: 0 20px 60px rgba(76, 57, 38, 0.10);
+            animation: ticketIn 0.8s ease both;
+            transition: transform 0.35s ease,
+                        box-shadow 0.35s ease;
         }
-        
-        .image-title {
-            position: absolute;
-            top: 15px;
-            left: 20px;
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: white;
-            background-color: rgba(0, 0, 0, 0.6);
-            padding: 8px 16px;
-            border-radius: 8px;
-            z-index: 10;
+
+        .ticket:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 28px 65px rgba(76, 57, 38, 0.15);
         }
-        
-        .image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            min-height: 300px;
-            transition: transform 0.5s ease;
+
+        @keyframes ticketIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        
-        .image-container:hover img {
-            transform: scale(1.03);
-        }
-        
-        /* 文本框区域 */
-        .text-container {
-            grid-area: text;
-            border-radius: 15px;
-            padding: 25px;
-            background-color: rgba(0, 0, 0, 0.6);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+
+        /* ★★★【修改点 05】左侧播放入口 */
+
+        .ticket-left {
+            background: #eee5d7;
+            padding: 45px 38px;
             display: flex;
             flex-direction: column;
+            justify-content: center;
+            position: relative;
         }
-        
-        .text-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: #4cc9f0;
+
+        .ticket-left::after {
+            content: "";
+            position: absolute;
+            right: -1px;
+            top: 0;
+            bottom: 0;
+            border-right: 2px dashed #c9b69e;
+        }
+
+        .left-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #94745c;
+            margin-bottom: 22px;
+        }
+
+        .ticket-left h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 3vw, 42px);
+            line-height: 1.15;
+            font-weight: 400;
+            color: #814638;
+        }
+
+        .left-description {
+            color: #77695b;
+            font-size: 13px;
+            line-height: 1.9;
+            margin: 20px 0 30px;
+        }
+
+        .watch-button {
+            display: block;
             text-align: center;
+            background: #914e3f;
+            color: white;
+            padding: 17px 15px;
+            border-radius: 5px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
         }
-        
-        .text-content {
-            flex-grow: 1;
-            background-color: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            padding: 20px;
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #f0f0f0;
-            overflow-y: auto;
-            max-height: 400px;
+
+        .watch-button:hover {
+            background: #71382d;
+            transform: translateY(-2px);
         }
-        
-       
-        
-        /* 响应式设计 */
-        @media (max-width: 992px) {
-            .container {
-                grid-template-columns: 1fr;
-                grid-template-areas:
-                    "video"
-                    "image"
-                    "text";
-                gap: 20px;
-            }
-            
-            .title-input {
-                font-size: 2rem;
-                padding: 15px 20px;
-            }
+
+        .left-footer {
+            color: #9a8775;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 22px;
+            line-height: 1.8;
         }
-        
-        @media (max-width: 768px) {
-            .header {
-                width: 95%;
-                margin: 15px auto;
-            }
-            
-            .container {
-                width: 95%;
-                margin: 20px auto;
-            }
-            
-            .title-input {
-                font-size: 1.7rem;
-                padding: 12px 16px;
-            }
-            
-            .video-title, .image-title {
-                font-size: 1.2rem;
-                padding: 6px 12px;
-            }
-            
-            .text-container {
-                padding: 20px;
-            }
-            
-            .text-title {
-                font-size: 1.6rem;
-            }
-            
-            .modal {
-                padding: 25px;
-            }
-            
-            .modal-title {
-                font-size: 1.8rem;
-            }
+
+        /* ★★★【修改点 06】右侧电影信息 */
+
+        .ticket-right {
+            padding: 38px;
         }
-        
-        @media (max-width: 480px) {
-            .title-input {
-                font-size: 1.5rem;
-            }
-            
-            .video-controls {
-                padding: 8px 15px;
-                gap: 10px;
-            }
-            
-            .control-btn {
-                font-size: 1.3rem;
-            }
-            
-            .modal {
-                padding: 20px;
-            }
-            
-            .modal-title {
-                font-size: 1.6rem;
-            }
-            
-            .modal-buttons {
-                flex-direction: column;
-                gap: 10px;
-            }
-            
-            .modal-btn {
-                width: 100%;
-            }
+
+        .poster-wrap {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 6px;
+            background: #e9dfd0;
+            cursor: zoom-in;
         }
-        
-        /* 页脚 */
+
+        .poster-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .poster-wrap:hover img {
+            transform: scale(1.025);
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+            color: #a16b56;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .movie-title {
+            font-family: Georgia, "Microsoft YaHei", serif;
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 400;
+            margin-top: 12px;
+        }
+
+        .movie-description {
+            color: #786e63;
+            font-size: 13px;
+            line-height: 2;
+            margin-top: 17px;
+        }
+
+        .screening-info {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #e8dfd2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-label {
+            color: #a18e7c;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 9px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #453b32;
+        }
+
+        /* ★★★【修改点 07】票根底部 */
+
         .footer {
+            max-width: 1100px;
+            margin: 35px auto 0;
             text-align: center;
-            padding: 20px;
-            margin-top: 30px;
-            color: #aaa;
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            width: 90%;
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
+            color: #a39484;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 2px;
         }
+
+        /* ★★★【修改点 08】海报放大效果 */
+
+        .poster-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(24, 20, 17, 0.88);
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            cursor: zoom-out;
+        }
+
+        .poster-modal.active {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .poster-modal img {
+            max-width: 90%;
+            max-height: 88vh;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 15px 50px rgba(0,0,0,.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ★★★【修改点 09】手机适配 */
+
+        @media (max-width: 760px) {
+
+            body {
+                padding: 22px 15px;
+            }
+
+            .header {
+                margin-bottom: 42px;
+            }
+
+            .ticket {
+                grid-template-columns: 1fr;
+            }
+
+            .ticket-left {
+                padding: 32px 26px;
+                order: 2;
+            }
+
+            .ticket-left::after {
+                right: 0;
+                left: 0;
+                top: 0;
+                bottom: auto;
+                border-right: none;
+                border-top: 2px dashed #c9b69e;
+            }
+
+            .ticket-right {
+                padding: 25px;
+                order: 1;
+            }
+
+            .poster-wrap {
+                height: 240px;
+            }
+
+            .ticket-left h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .screening-info {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .poster-wrap {
+                height: 210px;
+            }
+        }
+
     </style>
 </head>
-<body>
-    <!-- 背景图片 -->
-    <div class="background-image">
-<img src="巫师.jpg">
-    </div>
-    
-    <!-- 标题输入框 -->
-    <div class="header">
-        <input type="text" class="title-input" placeholder="请输入页面标题" value="电影给我们带来了什么？">
-    </div>
-    
-    <!-- 主要内容区域 -->
-    <div class="container">
-        <!-- 视频区域 -->
-        <div class="video-container">
-            <div class="video-title">捕风追影</div>
-            <video id="mainVideo" loop autoplay muted>
-                <source src="捕风追影.mp4" type="video/mp4">
-                您的浏览器不支持视频标签。
-            </video>
-            <div class="video-controls">
-                <button class="control-btn" id="playPauseBtn">
-                    <i class="fas fa-pause"></i>
-                </button>
-                <button class="control-btn" id="muteBtn">
-                    <i class="fas fa-volume-up"></i>
-                </button>
-                <button class="control-btn" id="restartBtn">
-                    <i class="fas fa-redo"></i>
-                </button>
-            </div>
-        </div>
-        
-        <!-- 图片区域 -->
-        <div class="image-container">
-            <div class="image-title"></div>
-            <img src="捕风追影.jpg">
-        </div>
-        
-        <!-- 文本框区域 -->
-        <div class="text-container">
-            <div class="text-title">简介&票根</div>
-            <div class="text-content" id="textContent">
-                <p>一伙天才盗匪劫走数亿资产，却凭借超强反侦察能力全身而退，戏耍警方“天眼”系统。一筹莫展之际，澳门司警局请回了隐退多年的跟踪专家黄德忠（成龙 饰），他培养年轻司警何秋果（张子枫 饰）等人，重组“神秘跟踪队”，最终锁定了盗匪团的幕后狼王傅隆生（梁家辉 饰）。当警方布下天罗地网之时，盗匪团也设下局中局，斗智斗勇斗心眼，一场高端猫鼠局拉开帷幕......</p>
-                <br>
-                <p>会议链接：</p> 
-                <br>
-                <p></p>会议号：</p>
-            </div>
-        </div>
-    </div>
-    
-    <!-- 页脚 -->
-    <div class="footer">
-        <p>“电影是梦，而我们就是造梦的人。” —— 华特·迪士尼</p>
-    </div>
-    
 
+<body>
+
+    <!-- ★★★【修改点 10】顶部导航 -->
+
+    <header class="header">
+        <div class="logo">CM · MOVIES CLUB</div>
+        <a class="back-link" href="index.html">← 返回首页</a>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <div class="intro-label">PRIVATE CINEMA · ONLINE SCREENING</div>
+            <h1>Your Movie Ticket.</h1>
+            <p>一张专属于我们的线上观影邀请函。</p>
+        </section>
+
+        <!-- ★★★【修改点 11】电影票主体 -->
+
+        <section class="ticket">
+
+            <!-- 左侧：播放入口 -->
+
+            <div class="ticket-left">
+
+                <div class="left-label">YOUR PRIVATE CINEMA</div>
+
+                <h2>JOIN<br>THE<br>SCREENING.</h2>
+
+                <p class="left-description">
+                    一场电影，一段共同的时光。<br>
+                    点击下方按钮，即可进入本次线上放映平台。
+                </p>
+
+                <a
+                    class="watch-button"
+                    id="watchLink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    进入放映平台 ↗
+                </a>
+
+                <div class="left-footer">
+                    PLEASE JOIN BEFORE THE SCREENING<br>
+                    ENJOY YOUR MOVIE NIGHT.
+                </div>
+
+            </div>
+
+            <!-- 右侧：电影信息 -->
+
+            <div class="ticket-right">
+
+                <div class="poster-wrap" id="posterWrap">
+                    <img id="moviePoster" src="" alt="电影海报">
+                </div>
+
+                <div class="movie-meta">
+                    <span id="movieGenre">MOVIE GENRE</span>
+                    <span id="movieYear">YEAR</span>
+                </div>
+
+                <h2 class="movie-title" id="movieTitle">
+                    电影名称
+                </h2>
+
+                <p class="movie-description" id="movieDescription">
+                    电影简介将在这里展示。
+                </p>
+
+                <div class="screening-info">
+
+                    <div>
+                        <div class="info-label">SCREENING DATE</div>
+                        <div class="info-value" id="screeningDate">
+                            2026.12.31
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="info-label">SCREENING TIME</div>
+                        <div class="info-value" id="screeningTime">
+                            19:30
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="info-label">DIRECTOR</div>
+                        <div class="info-value" id="movieDirector">
+                            导演名称
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="info-label">DURATION</div>
+                        <div class="info-value" id="movieDuration">
+                            片长
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        ONE FILM · ONE NIGHT · ONE SHARED MEMORY
+    </footer>
+
+    <!-- ★★★【修改点 12】海报放大弹窗 -->
+
+    <div class="poster-modal" id="posterModal">
+        <img id="largePoster" src="" alt="电影海报大图">
+    </div>
 
     <script>
-        // 获取DOM元素
-        const video = document.getElementById('mainVideo');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const muteBtn = document.getElementById('muteBtn');
-        const restartBtn = document.getElementById('restartBtn');
-        const modalOverlay = document.getElementById('modalOverlay');
-        const confirmAnnouncementBtn = document.getElementById('confirmAnnouncement');
-        const closeModalBtn = document.getElementById('closeModal');
-        const announcementInput = document.getElementById('announcementInput');
-        const titleInput = document.querySelector('.title-input');
-        const textContent = document.getElementById('textContent');
-        
-        // 视频控制功能
-        playPauseBtn.addEventListener('click', function() {
-            if (video.paused) {
-                video.play();
-                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
-            } else {
-                video.pause();
-                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+
+        // ★★★【修改点 13】每次观影只需要修改这里的电影信息
+
+        const movieInfo = {
+
+            // 电影名称
+            title: "敬请期待...",
+
+            // 电影年份
+            year: "？",
+
+            // 电影类型
+            genre: "？",
+
+            // 电影海报路径
+            poster: "？.jpg",
+
+            // 电影简介
+            description: "？",
+
+            // 放映日期
+            date: "2026.12.31",
+
+            // 放映时间
+            time: "？",
+
+            // 导演
+            director: "？",
+
+            // 电影片长
+            duration: "？",
+
+            // 放映平台链接
+            watchUrl: "https://meeting.tencent.com/"
+
+        };
+
+
+        // ★★★【修改点 14】自动显示电影信息
+
+        document.getElementById("movieTitle").textContent =
+            movieInfo.title;
+
+        document.getElementById("movieYear").textContent =
+            movieInfo.year;
+
+        document.getElementById("movieGenre").textContent =
+            movieInfo.genre;
+
+        document.getElementById("moviePoster").src =
+            movieInfo.poster;
+
+        document.getElementById("movieDescription").textContent =
+            movieInfo.description;
+
+        document.getElementById("screeningDate").textContent =
+            movieInfo.date;
+
+        document.getElementById("screeningTime").textContent =
+            movieInfo.time;
+
+        document.getElementById("movieDirector").textContent =
+            movieInfo.director;
+
+        document.getElementById("movieDuration").textContent =
+            movieInfo.duration;
+
+        document.getElementById("watchLink").href =
+            movieInfo.watchUrl;
+
+
+        // ★★★【修改点 15】点击海报放大
+
+        const posterWrap = document.getElementById("posterWrap");
+        const posterModal = document.getElementById("posterModal");
+        const largePoster = document.getElementById("largePoster");
+
+        posterWrap.addEventListener("click", function () {
+
+            largePoster.src = movieInfo.poster;
+
+            posterModal.classList.add("active");
+
+        });
+
+        posterModal.addEventListener("click", function () {
+
+            posterModal.classList.remove("active");
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                posterModal.classList.remove("active");
             }
+
         });
-        
-        muteBtn.addEventListener('click', function() {
-            video.muted = !video.muted;
-            muteBtn.innerHTML = video.muted ? 
-                '<i class="fas fa-volume-mute"></i>' : 
-                '<i class="fas fa-volume-up"></i>';
-        });
-        
-        restartBtn.addEventListener('click', function() {
-            video.currentTime = 0;
-            video.play();
-            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
-        });
-        
-        // 视频播放状态变化时更新按钮图标
-        video.addEventListener('play', function() {
-            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
-        });
-        
-        video.addEventListener('pause', function() {
-            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
-        });
-        
-        // 弹窗功能
-        // 页面加载时显示弹窗
-        window.addEventListener('load', function() {
-            // 延迟显示弹窗，确保页面完全加载
-            setTimeout(() => {
-                modalOverlay.style.display = 'flex';
-            }, 500);
-        });
-        
-        // 确认公告按钮
-        confirmAnnouncementBtn.addEventListener('click', function() {
-            const announcement = announcementInput.value.trim();
-            if (announcement) {
-                // 在实际应用中，这里可以将公告保存到服务器
-                alert('公告已更新！');
-                modalOverlay.style.display = 'none';
-                
-                // 更新页面文本内容
-                textContent.innerHTML = `<p><strong>最新公告：</strong> ${announcement}</p><br>` + 
-                    textContent.innerHTML;
-            } else {
-                alert('请输入公告内容！');
-            }
-        });
-        
-        // 关闭弹窗按钮
-        closeModalBtn.addEventListener('click', function() {
-            modalOverlay.style.display = 'none';
-        });
-        
-        // 点击弹窗外部也可以关闭弹窗
-        modalOverlay.addEventListener('click', function(e) {
-            if (e.target === modalOverlay) {
-                modalOverlay.style.display = 'none';
-            }
-        });
-        
-        // 标题输入功能
-        titleInput.addEventListener('input', function() {
-            // 在实际应用中，这里可以将标题保存到服务器
-            console.log('标题已更新为:', this.value);
-        });
-        
-        // 模拟加载完成后的状态
-        window.addEventListener('load', function() {
-            console.log('页面加载完成');
-            // 确保视频正确加载
-            video.load();
-        });
-        
-        // 响应式功能：窗口大小变化时调整布局
-        window.addEventListener('resize', function() {
-            // 可以根据需要添加响应式调整代码
-            console.log('窗口大小已调整:', window.innerWidth, 'x', window.innerHeight);
-        });
+
     </script>
+
 </body>
-
 </html>
-
-
-
-
-
-
-
-
