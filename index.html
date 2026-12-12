@@ -1390,6 +1390,23 @@ button {
 
 }
 
+/* ★★★【修改点 16.5】真实电影海报图片样式 */
+
+.poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 去除原来占位海报的装饰线条 */
+.poster::before,
+.poster::after {
+    display: none;
+}
+
 </style>
 
 </head>
