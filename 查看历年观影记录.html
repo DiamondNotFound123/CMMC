@@ -1,125 +1,806 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confidential Meeting's Movies Club</title>
+    <title>Movie Archive | Confidential Meeting's Movies Club</title>
+
     <style>
-        body {
-            display: flex;
-            flex-direction: column; /* 垂直排列 */
-            justify-content: flex-start; /* 内容从顶部开始排列 */
-            align-items: center;
-            height: 100vh;
+        /* ★★★【修改点 01】全局基础样式 */
+
+        * {
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
-            text-align: center; /* 文字居中 */
-            background-image: url('巫师.jpg'); /* 设置背景图片 */
-            background-size: cover; /* 背景图片覆盖整个页面 */
-            background-position: center; /* 背景图片居中 */
-            background-repeat: no-repeat; /* 背景图片不重复 */
-            background-attachment: fixed; /* 背景图片固定，不随滚动条滚动 */
+            box-sizing: border-box;
         }
 
-        h1 {
-            color: white;
-            margin: 0; /* 去掉默认的外边距 */
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* 添加文字阴影 */
-            font-size: 40px; /* 默认字体大小 */
-        }
-
-        h2 {
-            color: white;
-            margin: 0; /* 去掉默认的外边距 */
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* 添加文字阴影 */
-            font-size: 24px; /* 默认字体大小 */
+        body {
+            background: #f5f1e9;
+            color: #352f29;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            min-height: 100vh;
         }
 
         a {
-            font-size: 20px; /* 默认字体大小 */
             text-decoration: none;
-            color: white;
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #45a049;
-            border: 2px solid #45a049;
+        }
+
+        /* ★★★【修改点 02】顶部导航 */
+
+        .header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .back-link {
+            color: #914e3f;
+            font-size: 13px;
+            border-bottom: 1px solid #914e3f;
+            padding-bottom: 4px;
+        }
+
+        /* ★★★【修改点 03】档案馆标题 */
+
+        .hero {
+            max-width: 1200px;
+            margin: 65px auto 45px;
+            padding: 0 25px;
+        }
+
+        .hero-label {
+            color: #a16b56;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 6vw, 68px);
+            font-weight: 400;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            color: #897d70;
+            margin-top: 18px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hero-line {
+            width: 65px;
+            height: 3px;
+            background: #914e3f;
+            margin-top: 27px;
+        }
+
+        /* ★★★【修改点 04】统计信息 */
+
+        .stats {
+            max-width: 1200px;
+            margin: 0 auto 35px;
+            padding: 0 25px;
+            display: flex;
+            gap: 55px;
+        }
+
+        .stat-number {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            color: #914e3f;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #988878;
+            margin-top: 5px;
+        }
+
+        /* ★★★【修改点 05】搜索与筛选 */
+
+        .toolbar {
+            max-width: 1200px;
+            margin: 0 auto 35px;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 220px;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ded3c5;
             border-radius: 5px;
-            margin-top: 20px; /* 上边距为 20px */
-            transition: background-color 0.3s, border-color 0.3s;
+            background: #fffdf8;
+            color: #352f29;
+            font-size: 13px;
+            outline: none;
+            transition: border 0.3s;
         }
 
-        a:hover {
-            background-color: #3e8e41; /* 悬停时的背景颜色 */
-            border-color: #3e8e41; /* 悬停时的边框颜色 */
+        .search-box input:focus {
+            border-color: #914e3f;
         }
 
-        img {
-            margin-top: 30px; /* 图片与上方内容的间距 */
-            border: 5px solid white; /* 添加白色边框 */
-            border-radius: 10px; /* 图片圆角 */
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* 添加阴影 */
-            max-width: 100%; /* 图片最大宽度为100% */
-            height: auto; /* 高度自动调整 */
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 30px; /* 小屏幕上减小字体大小 */
+        .filters select {
+            padding: 13px 17px;
+            border: 1px solid #ded3c5;
+            border-radius: 5px;
+            background: #fffdf8;
+            color: #66594e;
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* ★★★【修改点 06】电影档案卡片 */
+
+        .archive {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 25px 80px;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .movie-card {
+            background: #fffdf8;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(68, 50, 35, 0.06);
+            cursor: pointer;
+            transition: transform 0.35s ease,
+                        box-shadow 0.35s ease;
+            animation: cardIn 0.6s ease both;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(68, 50, 35, 0.12);
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
             }
 
-            h2 {
-                font-size: 18px; /* 小屏幕上减小字体大小 */
-            }
-
-            a {
-                font-size: 16px; /* 小屏幕上减小字体大小 */
-                padding: 8px 16px; /* 小屏幕上减小内边距 */
-            }
-
-            img {
-                margin-top: 20px; /* 小屏幕上减小图片与上方内容的间距 */
-                border-width: 3px; /* 小屏幕上减小边框宽度 */
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 24px; /* 更小的屏幕上进一步减小字体大小 */
+        .poster {
+            height: 350px;
+            overflow: hidden;
+            background: #e9dfd0;
+            position: relative;
+        }
+
+        .poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .movie-card:hover .poster img {
+            transform: scale(1.045);
+        }
+
+        .poster-year {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: rgba(255, 253, 248, 0.92);
+            color: #914e3f;
+            padding: 7px 12px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #a16b56;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .genre-tag {
+            background: #f0e7dc;
+            padding: 5px 9px;
+            border-radius: 3px;
+        }
+
+        .movie-name {
+            font-family: Georgia, "Microsoft YaHei", serif;
+            font-size: 23px;
+            font-weight: 400;
+            margin-top: 15px;
+        }
+
+        .movie-quote {
+            font-size: 12px;
+            color: #887c70;
+            line-height: 1.9;
+            margin-top: 13px;
+            min-height: 47px;
+        }
+
+        .view-detail {
+            display: inline-block;
+            margin-top: 20px;
+            color: #914e3f;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .empty {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+            color: #998a7b;
+            font-size: 14px;
+        }
+
+        /* ★★★【修改点 07】电影详情弹窗 */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(35, 29, 24, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 750px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fffdf8;
+            border-radius: 8px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+        }
+
+        .modal-poster {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+            background: #e9dfd0;
+        }
+
+        .modal-info {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-label {
+            font-size: 10px;
+            color: #a16b56;
+            letter-spacing: 3px;
+        }
+
+        .modal-title {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: 400;
+            margin: 15px 0;
+        }
+
+        .modal-date {
+            font-size: 12px;
+            color: #a16b56;
+            margin-bottom: 22px;
+        }
+
+        .modal-quote {
+            font-size: 13px;
+            line-height: 2;
+            color: #796d61;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: #eee5d7;
+            color: #72594b;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* ★★★【修改点 08】页面底部 */
+
+        .footer {
+            border-top: 1px solid #e4dbcf;
+            padding: 30px 20px;
+            text-align: center;
+            color: #a39484;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* ★★★【修改点 09】手机端适配 */
+
+        @media (max-width: 850px) {
+            .movie-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            h2 {
-                font-size: 16px; /* 更小的屏幕上进一步减小字体大小 */
-            }
-
-            a {
-                font-size: 14px; /* 更小的屏幕上进一步减小字体大小 */
-                padding: 6px 12px; /* 更小的屏幕上进一步减小内边距 */
-            }
-
-            img {
-                margin-top: 15px; /* 更小的屏幕上进一步减小图片与上方内容的间距 */
-                border-width: 2px; /* 更小的屏幕上进一步减小边框宽度 */
+            .poster {
+                height: 300px;
             }
         }
+
+        @media (max-width: 560px) {
+            .hero {
+                margin-top: 40px;
+            }
+
+            .stats {
+                gap: 30px;
+            }
+
+            .movie-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .poster {
+                height: 390px;
+            }
+
+            .toolbar {
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+
+            .filters select {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .modal-content {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .modal-poster {
+                height: 250px;
+                min-height: 0;
+            }
+
+            .modal-info {
+                padding: 25px;
+            }
+
+            .modal-title {
+                font-size: 25px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
-    <h1>-2024/12/31-</h1>
-    <h2>“愿意陪你长大的人已不多，何况还要陪你变老。”——《春娇与志明》</h2>
-    <img src="春娇与志明.jpg" alt="春娇与志明" width="500" height="600">
-    <br><br><br>
-    <h1>-2023/12/31-</h1>
-    <h2>“在疯狂的元素城，没有时间后悔昨天，更不能等待明天。现在就是我们唯一拥有的时刻，让我们抓住它。”——《疯狂元素城》</h2>
-    <img src="疯狂元素城.jpg" alt="疯狂元素城" width="500" height="600">
-    <br><br><br>
-    <h1>-2022/12/31-</h1>
-    <h2>“这是‘绿洲’世界，在这里唯一限制你的是你自己的想象力。”——《头号玩家》</h2>
-    <img src="头号玩家.jpg" alt="头号玩家" width="500" height="600">
-    <br><br><br>
-    
+
+    <!-- ★★★【修改点 10】顶部导航 -->
+
+    <header class="header">
+        <div class="logo">CM · MOVIES CLUB</div>
+        <a class="back-link" href="index.html">← 返回首页</a>
+    </header>
+
+    <!-- ★★★【修改点 11】档案馆标题 -->
+
+    <section class="hero">
+        <div class="hero-label">OUR CINEMA MEMORY · EST. 2022</div>
+        <h1>Movie Archive.</h1>
+        <p>
+            每一部电影，都是一段共同的记忆。<br>
+            在这里，重新回顾我们一起看过的故事。
+        </p>
+        <div class="hero-line"></div>
+    </section>
+
+    <!-- ★★★【修改点 12】观影统计 -->
+
+    <section class="stats">
+        <div>
+            <div class="stat-number" id="totalCount">03</div>
+            <div class="stat-label">TOTAL FILMS</div>
+        </div>
+
+        <div>
+            <div class="stat-number" id="yearCount">03</div>
+            <div class="stat-label">SCREENING YEARS</div>
+        </div>
+    </section>
+
+    <!-- ★★★【修改点 13】搜索和筛选 -->
+
+    <section class="toolbar">
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="搜索电影名称或经典台词..."
+            >
+        </div>
+
+        <div class="filters">
+
+            <select id="yearFilter">
+                <option value="all">全部年份</option>
+            </select>
+
+            <select id="genreFilter">
+                <option value="all">全部类型</option>
+                <option value="爱情">爱情</option>
+                <option value="动画">动画</option>
+                <option value="科幻">科幻</option>
+                <option value="冒险">冒险</option>
+                <option value="剧情">剧情</option>
+            </select>
+
+        </div>
+
+    </section>
+
+    <!-- ★★★【修改点 14】电影档案列表 -->
+
+    <main class="archive">
+
+        <div class="movie-grid" id="movieGrid"></div>
+
+        <div class="empty" id="emptyMessage">
+            暂时没有找到符合条件的电影记录。
+        </div>
+
+    </main>
+
+    <!-- ★★★【修改点 15】电影详情弹窗 -->
+
+    <div class="modal" id="movieModal">
+
+        <div class="modal-content">
+
+            <button class="modal-close" id="closeModal">×</button>
+
+            <img class="modal-poster" id="modalPoster" src="" alt="电影海报">
+
+            <div class="modal-info">
+
+                <div class="modal-label">FROM OUR MOVIE ARCHIVE</div>
+
+                <h2 class="modal-title" id="modalTitle"></h2>
+
+                <div class="modal-date" id="modalDate"></div>
+
+                <p class="modal-quote" id="modalQuote"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        ONE FILM · ONE NIGHT · ONE SHARED MEMORY
+    </footer>
+
+
+    <script>
+
+        // ★★★【修改点 16】电影档案数据库
+        // 以后增加电影，只需要在这里复制一条记录并修改内容。
+
+        const movies = [
+
+            {
+                title: "春娇与志明",
+                year: "2024",
+                date: "2024/12/31",
+                genre: ["爱情", "剧情"],
+                poster: "春娇与志明.jpg",
+                quote: "愿意陪你长大的人已不多，何况还要陪你变老。",
+                source: "《春娇与志明》"
+            },
+
+            {
+                title: "疯狂元素城",
+                year: "2023",
+                date: "2023/12/31",
+                genre: ["动画", "爱情"],
+                poster: "疯狂元素城.jpg",
+                quote: "在疯狂的元素城，没有时间后悔昨天，更不能等待明天。现在就是我们唯一拥有的时刻，让我们抓住它。",
+                source: "《疯狂元素城》"
+            },
+
+            {
+                title: "头号玩家",
+                year: "2022",
+                date: "2022/12/31",
+                genre: ["科幻", "冒险"],
+                poster: "头号玩家.jpg",
+                quote: "这是‘绿洲’世界，在这里唯一限制你的是你自己的想象力。",
+                source: "《头号玩家》"
+            }
+
+        ];
+
+
+        // ★★★【修改点 17】获取页面元素
+
+        const movieGrid = document.getElementById("movieGrid");
+        const searchInput = document.getElementById("searchInput");
+        const yearFilter = document.getElementById("yearFilter");
+        const genreFilter = document.getElementById("genreFilter");
+        const emptyMessage = document.getElementById("emptyMessage");
+
+        const movieModal = document.getElementById("movieModal");
+
+
+        // ★★★【修改点 18】自动统计观影数据
+
+        document.getElementById("totalCount").textContent =
+            String(movies.length).padStart(2, "0");
+
+        const uniqueYears = [...new Set(movies.map(movie => movie.year))];
+
+        document.getElementById("yearCount").textContent =
+            String(uniqueYears.length).padStart(2, "0");
+
+
+        // 自动生成年份筛选选项
+
+        uniqueYears.sort((a, b) => Number(b) - Number(a));
+
+        uniqueYears.forEach(year => {
+
+            const option = document.createElement("option");
+
+            option.value = year;
+            option.textContent = year + " 年";
+
+            yearFilter.appendChild(option);
+
+        });
+
+
+        // ★★★【修改点 19】生成电影卡片
+
+        function renderMovies(list) {
+
+            movieGrid.innerHTML = "";
+
+            emptyMessage.style.display =
+                list.length === 0 ? "block" : "none";
+
+            list.forEach((movie, index) => {
+
+                const card = document.createElement("article");
+
+                card.className = "movie-card";
+                card.style.animationDelay = index * 0.08 + "s";
+
+                const poster = document.createElement("div");
+                poster.className = "poster";
+
+                const img = document.createElement("img");
+                img.src = movie.poster;
+                img.alt = movie.title;
+                img.loading = "lazy";
+
+                const year = document.createElement("span");
+                year.className = "poster-year";
+                year.textContent = movie.year;
+
+                poster.appendChild(img);
+                poster.appendChild(year);
+
+                const content = document.createElement("div");
+                content.className = "card-content";
+
+                const meta = document.createElement("div");
+                meta.className = "card-meta";
+
+                const date = document.createElement("span");
+                date.textContent = movie.date;
+
+                const genre = document.createElement("span");
+                genre.className = "genre-tag";
+                genre.textContent = movie.genre.join(" / ");
+
+                meta.appendChild(date);
+                meta.appendChild(genre);
+
+                const title = document.createElement("h2");
+                title.className = "movie-name";
+                title.textContent = movie.title;
+
+                const quote = document.createElement("p");
+                quote.className = "movie-quote";
+                quote.textContent = "“" + movie.quote + "”";
+
+                const detail = document.createElement("span");
+                detail.className = "view-detail";
+                detail.textContent = "VIEW FILM DETAILS ↗";
+
+                content.appendChild(meta);
+                content.appendChild(title);
+                content.appendChild(quote);
+                content.appendChild(detail);
+
+                card.appendChild(poster);
+                card.appendChild(content);
+
+                card.addEventListener("click", () => {
+                    openMovie(movie);
+                });
+
+                movieGrid.appendChild(card);
+
+            });
+
+        }
+
+
+        // ★★★【修改点 20】搜索和筛选功能
+
+        function filterMovies() {
+
+            const keyword = searchInput.value.trim().toLowerCase();
+            const selectedYear = yearFilter.value;
+            const selectedGenre = genreFilter.value;
+
+            const filtered = movies.filter(movie => {
+
+                const matchKeyword =
+                    movie.title.toLowerCase().includes(keyword) ||
+                    movie.quote.toLowerCase().includes(keyword) ||
+                    movie.source.toLowerCase().includes(keyword);
+
+                const matchYear =
+                    selectedYear === "all" ||
+                    movie.year === selectedYear;
+
+                const matchGenre =
+                    selectedGenre === "all" ||
+                    movie.genre.includes(selectedGenre);
+
+                return matchKeyword && matchYear && matchGenre;
+
+            });
+
+            renderMovies(filtered);
+
+        }
+
+
+        searchInput.addEventListener("input", filterMovies);
+        yearFilter.addEventListener("change", filterMovies);
+        genreFilter.addEventListener("change", filterMovies);
+
+
+        // ★★★【修改点 21】打开电影详情
+
+        function openMovie(movie) {
+
+            document.getElementById("modalPoster").src = movie.poster;
+
+            document.getElementById("modalTitle").textContent =
+                movie.title;
+
+            document.getElementById("modalDate").textContent =
+                movie.date + "  ·  " + movie.genre.join(" / ");
+
+            document.getElementById("modalQuote").textContent =
+                "“" + movie.quote + "”——" + movie.source;
+
+            movieModal.classList.add("active");
+
+        }
+
+
+        // ★★★【修改点 22】关闭弹窗
+
+        document.getElementById("closeModal").addEventListener("click", () => {
+            movieModal.classList.remove("active");
+        });
+
+        movieModal.addEventListener("click", event => {
+
+            if (event.target === movieModal) {
+                movieModal.classList.remove("active");
+            }
+
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                movieModal.classList.remove("active");
+            }
+
+        });
+
+
+        // ★★★【修改点 23】页面初始化
+
+        renderMovies(movies);
+
+    </script>
 
 </body>
 </html>
-
