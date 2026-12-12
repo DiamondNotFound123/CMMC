@@ -1918,17 +1918,9 @@ function renderMovies() {
 
         card.innerHTML = `
 
-            <div class="poster ${movie.style}">
-
-                <div class="poster-number">CINEMA COLLECTION</div>
-
-                <div class="poster-title">${movie.title}</div>
-
-                <div class="poster-subtitle">${movie.subtitle}</div>
-
-                <div class="poster-year">${movie.year}</div>
-
-            </div>
+           <div class="poster">
+                  <img src="${movie.image}" alt="${movie.title}">
+           </div>
 
         `;
 
