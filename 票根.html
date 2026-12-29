@@ -472,102 +472,71 @@
         <img id="largePoster" src="" alt="电影海报大图">
     </div>
 
-    <script>
+    
+<script>
+  // ★★★【修改点 13】电影信息配置
+  const movieInfo = {
+    title: "哈利波特与魔法石",
+    year: "2026",
+    genre: "奇幻/冒险",
 
-        // ★★★【修改点 13】每次观影只需要修改这里的电影信息
+    // 如果图片与票根.html在同一目录，使用这条路径
+    poster: "./哈利波特.jpg",
 
-        const movieInfo = {
+    description: `孤儿哈利·波特在11岁生日那天，收到一封来自霍格沃茨魔法学校的入学通知书，才得知自己是著名的“那个活下来的男孩”——曾幸存于黑魔头伏地魔的致命袭击。
 
-            // 电影名称
-            title: "哈利波特与魔法石",
+随着故事推进，哈利渐渐感受到自己在魔法界的特殊地位，结识了罗恩和赫敏，也共同面对前所未有的挑战。`,
 
-            // 电影年份
-            year: "2026",
+    date: "2026.12.31",
+    time: "19:30",
+    director: "马克·梅罗德/露西·福布斯",
+    duration: "单集60分钟",
+    watchUrl: "https://meeting.tencent.com/"
+  };
 
-            // 电影类型
-            genre: "奇幻/冒险",
+  // ★★★【修改点 14】显示电影信息
+  document.getElementById("movieTitle").textContent = movieInfo.title;
+  document.getElementById("movieYear").textContent = movieInfo.year;
+  document.getElementById("movieGenre").textContent = movieInfo.genre;
+  document.getElementById("movieDescription").textContent = movieInfo.description;
+  document.getElementById("screeningDate").textContent = movieInfo.date;
+  document.getElementById("screeningTime").textContent = movieInfo.time;
+  document.getElementById("movieDirector").textContent = movieInfo.director;
+  document.getElementById("movieDuration").textContent = movieInfo.duration;
+  document.getElementById("watchLink").href = movieInfo.watchUrl;
 
-            // 电影海报路径
-            poster: "./哈利波特.jpg",
+  // ★★★【修改点 15】显示海报
+  const moviePoster = document.getElementById("moviePoster");
+  const posterWrap = document.getElementById("posterWrap");
+  const posterModal = document.getElementById("posterModal");
+  const largePoster = document.getElementById("largePoster");
 
-            // 电影简介
-            description:  `孤儿哈利·波特在11岁生日那天，收到一封来自霍格沃茨魔法学校的入学通知书，才得知自己是著名的“那个活下来的男孩”——曾幸存于黑魔头伏地魔的致命袭击。踏入霍格沃茨后，他结识了忠诚温暖的罗恩·韦斯莱和聪慧机警的赫敏·格兰杰，三人成为坚不可摧的朋友，也共同面对前所未有的挑战。
+  moviePoster.src = movieInfo.poster;
 
-随着故事推进，哈利渐渐感受到自己在魔法界的特殊地位——不仅是偶然，更是一种责任。霍格沃茨的师资阵容星光熠熠：校长邓布利多、神秘严厉的斯内普教授、坚毅的麦格教授、忠诚的卡鲁斯·海格，以及神秘幽默的魁若教授、阴险的监护人菲尔奇等人各具魅力，共同构筑了一个生动又复杂的魔法世界。`,
+  // 海报加载失败时在控制台输出路径
+  moviePoster.onerror = function () {
+    console.error("海报加载失败，请检查图片路径：", movieInfo.poster);
+  };
 
-            // 放映日期
-            date: "2026.12.31",
-
-            // 放映时间
-            time: "2026.12.31",
-
-            // 导演
-            director: "马克·梅罗德/露西·福布斯",
-
-            // 电影片长
-            duration: "单集60分钟",
-
-            // 放映平台链接
-            watchUrl: "https://meeting.tencent.com/"
-
-        };
-
-
-        // ★★★【修改点 14】自动显示电影信息
-
-        document.getElementById("movieTitle").textContent =
-            movieInfo.title;
-
-        document.getElementById("movieYear").textContent =
-            movieInfo.year;
-
-        document.getElementById("movieGenre").textContent =
-            movieInfo.genre;
-
-        document.getElementById("moviePoster").src =
-            movieInfo.poster;
-
-        document.getElementById("movieDescription").textContent =
-            movieInfo.description;
-
-        document.getElementById("screeningDate").textContent =
-            movieInfo.date;
-
-        document.getElementById("screeningTime").textContent =
-            movieInfo.time;
-
-        document.getElementById("movieDirector").textContent =
-            movieInfo.director;
-
-        document.getElementById("movieDuration").textContent =
-            movieInfo.duration;
-
-        document.getElementById("watchLink").href =
-            movieInfo.watchUrl;
-
-
-        // ★★★【修改点 15】点击海报放大
-
-const posterWrap = document.getElementById("posterWrap");
-const posterModal = document.getElementById("posterModal");
-const largePoster = document.getElementById("largePoster");
-
-posterWrap.addEventListener("click", function () {
-    largePoster.src = movieInfo.poster;
-    posterModal.classList.add("active");
-});
-
-posterModal.addEventListener("click", function () {
-    posterModal.classList.remove("active");
-});
-
-document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-        posterModal.classList.remove("active");
+  // ★★★【修改点 16】点击海报放大
+  posterWrap.addEventListener("click", function () {
+    if (moviePoster.complete && moviePoster.naturalWidth > 0) {
+      largePoster.src = movieInfo.poster;
+      posterModal.classList.add("active");
     }
-});
-        
-    </script>
+  });
+
+  posterModal.addEventListener("click", function () {
+    posterModal.classList.remove("active");
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      posterModal.classList.remove("active");
+    }
+  });
+</script>
+
 
 </body>
 </html>
